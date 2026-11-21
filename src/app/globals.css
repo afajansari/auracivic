@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* =========================================================================
+     1. Cleanroom Obsidian — Dark Mode (Default)
+     Background: hsl(224, 71%, 4%)
+     Card: hsl(220, 13%, 9%)
+     Accent / Clean Air Emerald: hsl(160, 84%, 39%)
+     ========================================================================= */
+  :root,
+  .dark,
+  .theme-dark {
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 13% 9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 13% 9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 224 71% 4%;
+
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 28% 15%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+
+    --accent: 160 84% 39%;
+    --accent-foreground: 224 71% 4%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.5rem;
+
+    /* CPCB Alert Glow Variable */
+    --cpcb-alert-glow: rgba(16, 185, 129, 0.2);
+  }
+
+  /* =========================================================================
+     2. Refined Warm Slate — Light Mode
+     Background: hsl(220, 20%, 96%)
+     Card: hsl(0, 0%, 99%)
+     Border: hsl(220, 13%, 88%)
+     Text / Foreground: hsl(222, 47%, 11%)
+     ========================================================================= */
+  .theme-light,
+  html:not(.dark):not(.theme-statutory-cpcb) {
+    --background: 220 20% 96%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 99%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 99%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 160 84% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 90%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 160 84% 32%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 160 84% 32%;
+
+    --cpcb-alert-glow: rgba(5, 150, 105, 0.15);
+  }
+
+  /* =========================================================================
+     3. Statutory CPCB Alert Mode Dynamic Bands
+     Good: #00b050 -> 147 100% 35%
+     Satisfactory: #70ad47 -> 97 44% 48%
+     Moderate: #eab308 -> 45 93% 47%
+     Poor: #ea580c -> 22 92% 48%
+     Very Poor: #dc2626 -> 0 72% 51%
+     Severe: #991b1b -> 0 83% 35%
+     ========================================================================= */
+  .theme-statutory-cpcb[data-cpcb-category="Good"],
+  [data-cpcb-category="Good"] .theme-statutory-cpcb {
+    --primary: 147 100% 35%;
+    --ring: 147 100% 35%;
+    --accent: 147 100% 35%;
+    --cpcb-alert-glow: rgba(0, 176, 80, 0.35);
+  }
+
+  .theme-statutory-cpcb[data-cpcb-category="Satisfactory"],
+  [data-cpcb-category="Satisfactory"] .theme-statutory-cpcb {
+    --primary: 97 44% 48%;
+    --ring: 97 44% 48%;
+    --accent: 97 44% 48%;
+    --cpcb-alert-glow: rgba(112, 173, 71, 0.35);
+  }
+
+  .theme-statutory-cpcb[data-cpcb-category="Moderate"],
+  [data-cpcb-category="Moderate"] .theme-statutory-cpcb {
+    --primary: 45 93% 47%;
+    --ring: 45 93% 47%;
+    --accent: 45 93% 47%;
+    --cpcb-alert-glow: rgba(234, 179, 8, 0.35);
+  }
+
+  .theme-statutory-cpcb[data-cpcb-category="Poor"],
+  [data-cpcb-category="Poor"] .theme-statutory-cpcb {
+    --primary: 22 92% 48%;
+    --ring: 22 92% 48%;
+    --accent: 22 92% 48%;
+    --cpcb-alert-glow: rgba(234, 88, 12, 0.4);
+  }
+
+  .theme-statutory-cpcb[data-cpcb-category="Very Poor"],
+  [data-cpcb-category="Very Poor"] .theme-statutory-cpcb {
+    --primary: 0 72% 51%;
+    --ring: 0 72% 51%;
+    --accent: 0 72% 51%;
+    --cpcb-alert-glow: rgba(220, 38, 38, 0.45);
+  }
+
+  .theme-statutory-cpcb[data-cpcb-category="Severe"],
+  [data-cpcb-category="Severe"] .theme-statutory-cpcb {
+    --primary: 0 83% 35%;
+    --ring: 0 83% 35%;
+    --accent: 0 83% 35%;
+    --cpcb-alert-glow: rgba(153, 27, 27, 0.55);
+  }
+
+  /* =========================================================================
+     4. High Contrast Accessibility Mode (WCAG AAA Ratio > 7:1)
+     ========================================================================= */
+  .high-contrast {
+    --border: 0 0% 100% !important;
+    --ring: 60 100% 50% !important;
+  }
+
+  .theme-light.high-contrast,
+  html:not(.dark).high-contrast {
+    --background: 0 0% 100% !important;
+    --card: 0 0% 100% !important;
+    --foreground: 0 0% 0% !important;
+    --border: 0 0% 0% !important;
+    --ring: 220 100% 30% !important;
+  }
+
+  /* =========================================================================
+     5. Font Scaling Classes
+     ========================================================================= */
+  html[data-font-scale="sm"] {
+    font-size: 14px;
+  }
+  html[data-font-scale="md"] {
+    font-size: 16px;
+  }
+  html[data-font-scale="lg"] {
+    font-size: 18px;
+  }
+  html[data-font-scale="xl"] {
+    font-size: 20px;
+  }
+
+  /* Body Defaults */
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* =========================================================================
+     6. Fixed Chrome Invariants (Zero Layout Shift)
+     ========================================================================= */
+  .chrome-header {
+    min-height: 3.5rem; /* min-h-14 */
+    height: 3.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  .chrome-ribbon {
+    min-height: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .chrome-hud {
+    min-height: 4rem;
+    position: relative;
+  }
+
+  /* Monospace Tabular Numerics for Sensor & AQI Metrics */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* =========================================================================
+     7. Statutory CPCB Dynamic Accent & Glow Utility Classes
+     ========================================================================= */
+  .cpcb-badge-good {
+    background-color: #00b050;
+    color: #ffffff;
+  }
+  .cpcb-badge-satisfactory {
+    background-color: #70ad47;
+    color: #ffffff;
+  }
+  .cpcb-badge-moderate {
+    background-color: #eab308;
+    color: #0f172a;
+  }
+  .cpcb-badge-poor {
+    background-color: #ea580c;
+    color: #ffffff;
+  }
+  .cpcb-badge-very-poor {
+    background-color: #dc2626;
+    color: #ffffff;
+  }
+  .cpcb-badge-severe {
+    background-color: #991b1b;
+    color: #ffffff;
+  }
+
+  .cpcb-glow-card {
+    box-shadow: 0 0 20px var(--cpcb-alert-glow);
+    transition: box-shadow 0.25s ease-in-out;
+  }
+
+  .cpcb-pulse-severe {
+    animation: cpcbPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes cpcbPulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.65;
+    }
+  }
+}
+
+@layer utilities {
+  /* =========================================================================
+     8. WCAG 2.1 AA Focus Rings & Micro-Interactions
+     ========================================================================= */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* =========================================================================
+     9. Prefers-Reduced-Motion Media Query
+     ========================================================================= */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
